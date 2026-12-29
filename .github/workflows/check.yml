@@ -1,0 +1,23 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test
+      - name: Nothing private in the files or the commits
+        # The general patterns always run. The names in the optional secret run too where it is set.
+        run: node scripts/check-private.mjs --history
+        env:
+          PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }}

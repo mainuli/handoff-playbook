@@ -117,7 +117,7 @@ So never press `enter` on a review without reading which choice is selected. In 
 | `--config <file>` | Adds a settings file for this run only | [docs] |
 | `--resume <id>` | Opens a saved session | [docs] |
 | `--restore <id>` | Opens it and goes on with a turn that was cut off | [docs] |
-| `--plan-yolo` | Starts in plan mode, approves its own plan, then builds. Do not use it: the assistant that drives approves the plan | [docs] |
+| `--plan-yolo` | Starts in plan mode, approves its own plan, then builds, on the `smol` role unless `--plan-yolo-into default` is added. Do not use it: the assistant that drives approves the plan. It is for a person who starts omp themselves | [docs] |
 
 ## Clean up
 

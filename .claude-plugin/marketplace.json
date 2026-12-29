@@ -1,6 +1,6 @@
 {
   "name": "handoff-playbook",
-  "description": "From design to merged code with Claude and a coding agent, with the project's repository as the team's shared storage.",
+  "description": "From design to merged code with an AI assistant and a coding agent, with the project's repository as the team's shared storage.",
   "owner": {
     "name": "The handoff-playbook authors"
   },

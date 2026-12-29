@@ -1,25 +1,25 @@
 # Hand-off playbook
 
-A way of working with Claude and a coding agent, from design to merged code, for one person or a team.
+A way of working with an AI assistant and a coding agent, from design to merged code, for one person or a team. The assistant is Claude or Codex, and teammates can use different ones on the same repository.
 
 - The design lives in the project's repository.
 - A hand-off in `docs/handoffs/` tells a coding agent what to build. It is complete enough that the agent is started with only its path, and the aim is a build that is right the first time.
 - The agent builds it, and the build is checked against the hand-off before it merges.
-- **The repository is the team's shared storage:** designs, hand-offs, decisions, rules and open choices are in its files, issues and pull requests. Each teammate can work from a Claude project of their own. With this playbook and the repository, they have what they need.
+- **The repository is the team's shared storage:** designs, hand-offs, decisions, rules and open choices are in its files, issues and pull requests. Each teammate can work from a project of their own, in Claude or in Codex. With this playbook and the repository, they have what they need.
 
-It is one Claude plugin with a skill for each stage, so Claude loads only the stage it needs.
+It is one plugin with a skill for each stage, so the assistant loads only the stage it needs. The same folder is a plugin for Claude and for Codex.
 
 | Stage | Skill | What it does |
 |---|---|---|
 | Start | `start-in-a-repo` | Where each shared thing is kept, who decides what, how a teammate starts, and what to do in a repository with nothing set up. |
 | Design | `design-in-repo` | Keeps the approved design in the repository. A pull request is the preview, and merging it is the approval. Comes with a small viewer. |
 | Hand-off | `write-a-handoff` | Turns an approved design into slices, files to touch, rules and acceptance points that an agent can build from without asking. |
-| Build | `build-with-omp` | Claude runs the [omp](https://github.com/can1357/oh-my-pi) coding agent in the [Herdr](https://github.com/herdrdev/herdr-app) app: worktree, plan and its approval, questions, long runs. |
+| Build | `build-with-omp` | The assistant runs the [omp](https://github.com/can1357/oh-my-pi) coding agent in the [Herdr](https://github.com/herdrdev/herdr-app) app: worktree, plan and its approval, questions, long runs. |
 | Check and merge | `check-and-merge` | Checks a finished build against its hand-off, merges on the project's rules, and writes down what the build taught. |
 | Queue | `run-a-queue` | Builds several hand-offs one after another while the person is away, from an ordered list in an issue, and reports at the end. |
 | Setup | `agent-setup` | Advice on models, effort and omp settings. |
 
-**Claude drives.** The playbook assumes that Claude starts the coding agent, follows it, approves its plan, answers its questions and has the result checked. `build-with-omp` does that for omp in Herdr. A hand-off is plain Markdown in the repository, and the rules for building from one stand in the project's `docs/handoffs/README.md`, so another coding agent can build from the same path. When Claude drives, the playbook's rules on unattended and interactive work win. When a person starts the agent themselves, their own setup wins, and the project's checks and what always waits for a person still hold.
+**The assistant drives.** The playbook assumes that the assistant starts the coding agent, follows it, approves its plan, answers its questions and has the result checked. `build-with-omp` does that for omp in Herdr. It marks each session it starts with its own name, `Claude: ` or `Codex: `, and tells omp who drives. A hand-off is plain Markdown in the repository, and the rules for building from one stand in the project's `docs/handoffs/README.md`, so another coding agent can build from the same path. When the assistant drives, the playbook's rules on unattended and interactive work win. When a person starts the agent themselves, their own setup wins, and the project's checks and what always waits for a person still hold.
 
 ## Add it to Claude
 
@@ -45,7 +45,38 @@ To offer it to everyone who opens a project in Claude Code, commit this to the p
 }
 ```
 
-Updates follow the default branch. The plugin has no version number on purpose. To update: `/plugin marketplace update handoff-playbook`.
+To update: `/plugin marketplace update handoff-playbook`.
+
+## Add it to Codex
+
+From a shell, once for each person:
+
+```
+codex plugin marketplace add mainuli/handoff-playbook
+codex plugin add handoff-playbook@handoff-playbook
+```
+
+Then start a new chat. The skills are listed as `handoff-playbook:<skill>`. Ask in your own words, or type `@` to pick the plugin or one of its skills. The Codex app shows what is installed under **Plugins**.
+
+To offer it from a project's own repository, commit this as `.agents/plugins/marketplace.json` there. Each person then runs `codex plugin marketplace add .` in their checkout, and `codex plugin add handoff-playbook@team-tools`:
+
+```json
+{
+  "name": "team-tools",
+  "plugins": [
+    {
+      "name": "handoff-playbook",
+      "source": { "source": "git-subdir", "url": "https://github.com/mainuli/handoff-playbook.git", "path": "plugins/handoff-playbook", "ref": "main" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
+```
+
+To update: `codex plugin marketplace upgrade`.
+
+Updates follow the default branch in both. The plugin has no version number on purpose, and Codex shows it as 1.0.0.
 
 ## Use it
 
@@ -66,7 +97,7 @@ A project that uses the playbook has a few pages of its own, added when the work
 
 | Page | What it holds |
 |---|---|
-| `docs/playbook.md` | Who approves designs, plans and merges, how builds run here, and what differs from the playbook. Claude reads it first. |
+| `docs/playbook.md` | Who approves designs, plans and merges, how builds run here, and what differs from the playbook. The assistant reads it first. |
 | `design/README.md` | The design's rules and settings. The approved design is `design/prototype/` on the default branch. |
 | `docs/handoffs/README.md` | The rules for building from a hand-off, the same for every coding agent, and what builds have taught. |
 | `AGENTS.md` or `CLAUDE.md` | The project's checks and rules for coding agents. |
@@ -83,11 +114,13 @@ Each skill says what has been tried and what has not. In short:
 - **Tried once, on a small sample repository with nothing set up:** a fresh session with only this plugin added the project's pages and wrote a hand-off, and a second fresh session built from the hand-off's path alone.
 - **Partly tried:** `build-with-omp`. Each of its steps carries a mark, and no full build has run this way yet.
 - **Not tried at all:** `run-a-queue`.
-- **Not tried yet:** several teammates at once, each with a Claude project of their own, a hand-off with no screens, and adding the plugin in the Claude app.
+- **With Codex:** the plugin installs with Codex's command line tool, 0.180.0, from this repository and from a project's own marketplace file. Its seven skills are then listed to the model, and an update reaches the installed copy. No work has been done with Codex yet: not a hand-off, not a build, not a session in omp.
+- **Not tried yet:** several teammates at once, each with a project of their own, teammates on different assistants, a hand-off with no screens, and adding the plugin in the Claude app or the Codex app.
 
 ## Change it
 
-- A change is a pull request. Run `node --test` and `claude plugin validate .` first.
+- A change is a pull request. Run `node --test` and `claude plugin validate .` first. The tests also hold the Claude and the Codex plugin files to the same name and skills.
+- Write the skills for either assistant: "the assistant" or "you", never one assistant's name, except where a step differs between them.
 - Tell a lesson without the project it comes from. No company, client, person, private address or link to a private conversation, in files, pictures or commit messages.
 - When a step of `build-with-omp` has been tried, change its mark in the same pull request that corrects it.
 - The viewer is copied into projects, not linked. When it changes here, each project takes the new file in a pull request of its own.

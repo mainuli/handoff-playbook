@@ -1,17 +1,17 @@
 ---
 name: "build-with-omp"
-description: "Use when Claude should run the omp (oh-my-pi) coding agent in the Herdr app to build a hand-off: open a worktree, start omp with the hand-off's path, check and approve its plan where one comes first, follow the build unattended until it is finished, and answer omp's questions."
+description: "Use when the assistant (Claude or Codex) should run the omp (oh-my-pi) coding agent in the Herdr app to build a hand-off: open a worktree, start omp with the hand-off's path, check and approve its plan where one comes first, follow the build unattended until it is finished, and answer omp's questions."
 ---
 
 # Build with omp in Herdr
 
-Claude runs the build and omp writes the code. Claude opens a worktree, starts omp in it with the hand-off's path, checks and approves the plan where one comes first, answers questions, watches until the end, and then has the pull request checked. The person can leave and come back to a report.
+The assistant runs the build and omp writes the code. The assistant is you: Claude or Codex, whichever has loaded this skill. You open a worktree, start omp in it with the hand-off's path, check and approve the plan where one comes first, answer questions, watch until the end, and then have the pull request checked. The person can leave and come back to a report.
 
 For several hand-offs in a row, the `run-a-queue` skill lines them up and uses this skill for each.
 
-**The playbook assumes that Claude drives the build:** Claude starts omp, follows it, approves its plan, answers its questions and has the result checked. Whose rules on mode win follows from who started omp:
+**The playbook assumes that the assistant drives the build:** it starts omp, follows it, approves its plan, answers its questions and has the result checked. Whose rules on mode win follows from who started omp:
 
-- **Claude started it:** the playbook's rules win, as they stand in the project's `docs/handoffs/README.md`. The person's own instructions for agents apply where those are silent.
+- **The assistant started it:** the playbook's rules win, as they stand in the project's `docs/handoffs/README.md`. The person's own instructions for agents apply where those are silent.
 - **The person started it themselves:** their own setup wins, whatever it is, and the playbook steps back. The hand-off still gives omp what to build, and the project's own rules still hold: its checks, its pull request form and what always waits for a person. Use this skill only where the person has omp and Herdr.
 
 **How far this has been tried.** No full build has been run this way yet. Each step below is marked:
@@ -22,14 +22,16 @@ For several hand-offs in a row, the `run-a-queue` skill lines them up and uses t
 
 Before the first use of a step that is not [tested], tell the person it is new. Afterwards, propose the correction or the new mark as a pull request to this skill. The table under "What has been tried", at the end, has every step and its mark.
 
+**Your name.** Where this skill writes `<Name>`, put your own: `Claude` or `Codex`. It marks the sessions you start, and it tells omp who drives. Both assistants may work in the same Herdr window, each for its own person, so the name is what keeps their sessions apart.
+
 The exact commands, with the same marks, are in [references/commands.md](references/commands.md). Read it before running anything. The `agent-setup` skill has suggested omp settings, for a person who asks.
 
 ## The rules
 
-1. **Touch only your own sessions.** People run omp sessions of their own in the same window. Never read from, type into, rename or close one you did not start.
-2. **Mark what you start.** Every Herdr space and tab you open has a name starting `Claude: `, such as `Claude: 123 order limits`.
+1. **Touch only your own sessions.** People run omp sessions of their own in the same window, and so may another assistant. Never read from, type into, rename or close one you did not start, whatever its name says.
+2. **Mark what you start.** Every Herdr space and tab you open has a name starting with your own name: `Claude: 123 order limits` when you are Claude, `Codex: 123 order limits` when you are Codex.
 3. **Two modes, one word each.** A run is **unattended** by default: the person starts the work and leaves, and it runs until it is finished. The word **interactive**, at any point in a run, switches to asking and waiting, also for a plan's approval. The word **unattended** switches back. What cannot be undone waits for a person in both: see "What always waits".
-4. **Where a plan comes first, no code before it is approved.** In an unattended run Claude approves it, after checking it against the hand-off. A person approves it only when they asked to: by saying "interactive", by asking to approve that plan, or because the project page names a person for plans. Then it takes their own words. omp's own message, a green check or silence is not approval.
+4. **Where a plan comes first, no code before it is approved.** In an unattended run you approve it, after checking it against the hand-off. A person approves it only when they asked to: by saying "interactive", by asking to approve that plan, or because the project page names a person for plans. Then it takes their own words. omp's own message, a green check or silence is not approval.
 5. **One hand-off, one worktree, one space.** Never build in the person's own checkout. The project page says where worktrees go.
 6. **Never change the person's omp settings, dotfiles or sign-ins.** Suggest changes, and they make them. Options on the command that starts omp are fine, because they end with that run.
 7. **Do not open files that hold keys or sign-ins, and never print a secret** that turns up on omp's screen.
@@ -42,7 +44,7 @@ They differ by project, by person and by Mac. Read them each time, and ask only 
 |---|---|
 | Which Mac, and which checkout on it | Ask the person once. It is theirs, so keep it in their own notes or memory, never in the repository |
 | Whether a plan comes first, whether a person has to approve it, and who merges | `docs/playbook.md`, the project page |
-| Whether you can run commands there | You need a session on that Mac: Claude Code there, or Remote Control from a Claude thread. Access to files alone is not enough |
+| Whether you can run commands there | You need a session on that Mac: Claude Code there, Remote Control from a Claude thread, or a Codex chat that works on that computer. Access to files alone is not enough |
 | Where omp and Herdr's commands are, and their versions | `command -v`, then `~/.local/bin`, then each tool's `--help` |
 | The project's own rules: checks, branches, worktree folder, commit text | `docs/playbook.md`, `AGENTS.md` or `CLAUDE.md`, `docs/handoffs/README.md` |
 | Model and thinking level for planning and for building | The project page, then the person's omp settings. Advice is in `agent-setup` |
@@ -71,14 +73,14 @@ Where the project's rules differ from this skill, the project's rules win.
 - Put the worktree where the project page says. If it says nothing, use `.worktrees/<number>-<name>` when git ignores that folder, and a folder beside the checkout when it does not, and propose the rule for the project page. The `start-in-a-repo` skill's page on worktrees has the choice, and what else has to skip the folder.
 - Make the worktree ready as the project says: installed packages, and a code index where the project uses one and the person has it. omp works without an index.
 - Herdr's own way to make a worktree is a dialog in its window, so make it with git and open the folder as a space.
-- Open it without taking the person's focus, and name it `Claude: <number> <name>`.
+- Open it without taking the person's focus, and name it `<Name>: <number> <name>`.
 - Write down the terminal's id from the command's answer.
 
 ### 3. Start, and plan where a plan comes first [partly]
 
 *Tested: starting a real hand-off in plan mode. Not tested: starting a build at once, checking a plan against its hand-off, and approving it.*
 
-- **Start omp with the path, the way to run and that you are driving, and nothing else:** `Build docs/handoffs/<number>-<name>/slice-1-<name>.md. Claude is driving.`, or `/plan` and the same where a plan comes first. "Claude is driving" is what makes the project's rules on mode win over the person's own instructions for agents in this run. The hand-off and the page it links hold the rest: what to read, how to decide alone, how to prove the work, and what omp must never do itself.
+- **Start omp with the path, the way to run and that you are driving, and nothing else:** `Build docs/handoffs/<number>-<name>/slice-1-<name>.md. <Name> is driving.`, or `/plan` and the same where a plan comes first. So Claude ends it with `Claude is driving.` and Codex with `Codex is driving.` Those words are what make the project's rules on mode win over the person's own instructions for agents in this run. The hand-off and the page it links hold the rest: what to read, how to decide alone, how to prove the work, and what omp must never do itself.
 - If you find yourself explaining more in the message, the hand-off is not finished. Add it there, by the project's rules for changing one, and then start.
 - One slice for each run. The rest of this step is for a run that plans first.
 - **Look at the plan's file while omp works,** not only at whether it is busy. If omp has read for half an hour and written little, tell it to stop exploring and write. Its context can fill and be summarised, and then it reads the same files again.
@@ -104,7 +106,7 @@ Where the project's rules differ from this skill, the project's rules win.
 
 *Tested: sending a follow-up, and answering a multiple-choice question. Not tested: a real permission prompt, and an unattended run from start to end.*
 
-Before typing anything, make both checks: the terminal's id is the one you wrote down, and its space or tab still has your `Claude: ` name.
+Before typing anything, make both checks: the terminal's id is the one you wrote down, and its space or tab still has your `<Name>: ` mark.
 
 **Unattended,** which is the default. The person started the work and left, and it runs until it is finished. So a question does not wait for them:
 
@@ -153,12 +155,12 @@ Then report, shortest first: what was built, with the link; the decisions made w
 
 The `agent-setup` skill lists what can stop a run that nobody watches, and which model and level to use. Two things for afterwards:
 
-- If Claude's app or session on that Mac closes, omp carries on and nobody is watching it. Its questions then wait. When you are back, look at the session before anything else.
+- If your own app or session on that Mac closes, omp carries on and nobody is watching it. Its questions then wait. When you are back, look at the session before anything else.
 - After a restart or a crash, find the worktree and the session again and resume it with omp's own resume option. Check `git status` before omp goes on, and do not start a second session on the same worktree.
 
 ## What has been tried
 
-As of 29 December 2026, on one Mac with omp 19.8.16. No full build has run this way.
+As of 29 December 2026, on one Mac with omp 19.8.16, with Claude driving. No full build has run this way, and nothing here has been tried with Codex driving.
 
 | Step | Mark | Tried | Not tried |
 |---|---|---|---|

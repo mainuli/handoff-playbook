@@ -1,6 +1,6 @@
 # Suggested omp settings
 
-For a person who asks. Claude suggests these, and the person puts them in their own settings.
+For a person who asks. You suggest these, and the person puts them in their own settings.
 
 **How far this has been tried.** The settings were checked against the documentation of omp 19.8.16. None of them has been used in a real run. The levels follow the model makers' guidance, not a comparison on the same work. Read each setting in the documentation of the installed version first.
 
@@ -65,11 +65,11 @@ What the limit does:
 
 - It submits whatever omp had preselected, which can be nothing, and it leaves no report of its own.
 - It does not apply to a question answered in free text, and it is off in plan mode. omp waits there.
-- It answers every other question. The five minutes give Claude, when it follows the run, time to answer first.
+- It answers every other question. The five minutes give the assistant that follows the run time to answer first.
 
 **A standing rule for the agent,** so that it decides alone, preselects well and reports what it decided.
 
-- When Claude drives a build, the rule is the project's: it stands in `docs/handoffs/README.md`, under "Building from a hand-off", and wins over the person's own instructions in that run. So a teammate needs no setup of their own for it.
+- When an assistant drives a build, the rule is the project's: it stands in `docs/handoffs/README.md`, under "Building from a hand-off", and wins over the person's own instructions in that run. So a teammate needs no setup of their own for it.
 - When a person starts the agent themselves, their own instructions for agents win, whatever they say. A person who wants the same two modes there can put this in them:
 
 ```
@@ -79,7 +79,7 @@ Interactive: present the plan and wait for my approval, ask your questions, and 
 In both modes, wait for me before a step that cannot be undone or that reaches outside the working tree: deleting data, force-pushing, releasing, changing production or a shared service, spending money, or sending a message. Neither mode widens what you may do.
 ```
 
-Without the time limit, Claude answers the questions, which works as long as Claude is following the run.
+Without the time limit, the assistant that drives answers the questions, which works as long as it is following the run.
 
 ## Not tried yet
 

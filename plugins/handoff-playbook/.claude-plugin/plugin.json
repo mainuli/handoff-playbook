@@ -1,7 +1,7 @@
 {
   "name": "handoff-playbook",
   "displayName": "Hand-off playbook",
-  "description": "From design to merged code, for a team that shares one repository: the design lives in the repository, a hand-off in docs/handoffs tells any coding agent what to build, Claude can run the omp agent to build it, and every build is checked against its hand-off before it merges. One skill for each stage.",
+  "description": "From design to merged code, for a team that shares one repository: the design lives in the repository, a hand-off in docs/handoffs tells any coding agent what to build, the assistant can run the omp agent to build it, and every build is checked against its hand-off before it merges. One skill for each stage.",
   "author": {
     "name": "The handoff-playbook authors"
   },

@@ -26,6 +26,32 @@ test("each plugin's entry and manifest carry the same name", () => {
   }
 });
 
+test("the files for Codex name the same plugins as the files for Claude", () => {
+  const codex = JSON.parse(readFileSync(join(top, ".agents", "plugins", "marketplace.json"), "utf8"));
+  assert.equal(codex.name, market.name);
+  assert.deepEqual(codex.plugins.map((plugin) => [plugin.name, plugin.source.path]), market.plugins.map((plugin) => [plugin.name, plugin.source]));
+  for (const plugin of market.plugins) {
+    const forClaude = JSON.parse(readFileSync(join(top, plugin.source, ".claude-plugin", "plugin.json"), "utf8"));
+    const forCodex = JSON.parse(readFileSync(join(top, plugin.source, "plugin.json"), "utf8"));
+    for (const key of ["name", "description", "license", "repository"]) assert.equal(forCodex[key], forClaude[key], key);
+    // Codex reads this file as its own format only when it carries this address.
+    assert.equal(forCodex.$schema, "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json");
+    assert.equal(forCodex.extensions["com.openai"].interface.displayName, forClaude.displayName);
+    assert.equal(forCodex.version, undefined, "no version: updates follow the default branch");
+    assert.equal(forClaude.version, undefined, "no version: updates follow the default branch");
+  }
+});
+
+// Guards against a skill that is written for one assistant only. A page may name Codex alone, where it describes Codex's own app.
+test("a page that names Claude names Codex too", () => {
+  for (const { folder } of skills) {
+    for (const file of markdown(folder)) {
+      const text = readFileSync(file, "utf8").replaceAll("CLAUDE.md", "");
+      if (/\bClaude\b/.test(text)) assert.match(text, /\bCodex\b/, file);
+    }
+  }
+});
+
 for (const { name, folder } of skills) {
   test(`${name}: has its folder's name and a description`, () => {
     const front = /^---\n([\s\S]*?)\n---\n/.exec(readFileSync(join(folder, "SKILL.md"), "utf8"));

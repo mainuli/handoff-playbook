@@ -26,10 +26,10 @@ Every project that keeps its design this way has `design/README.md` in its repo.
 That page is the fallback. Not every agent that works in a project has this skill, because a teammate may use another tool, and those agents have only that page. So it has to stand on its own: whatever a person or an agent must know to stay within the rules is on it. This skill adds the reasons, the finer practice (the ready list, QA, status) and what happens once for a project (setting it up, moving a design in).
 
 - No `design/` folder and no design yet: see "Set up a new project" in [references/setup-and-move.md](references/setup-and-move.md).
-- No `design/` folder and a design that lives somewhere else, such as a Claude design artifact: the project has not moved yet. Keep working where the design lives, and say once that the project's design is not in its repo yet. Start a move only when the owner asks for it, then see "Move a design into its repo" in the same page.
+- No `design/` folder and a design that lives somewhere else, such as a design kept in an assistant's chat or page: the project has not moved yet. Keep working where the design lives, and say once that the project's design is not in its repo yet. Start a move only when the owner asks for it, then see "Move a design into its repo" in the same page.
 - A project with a loop skill of its own follows that skill until its design has moved. The move replaces where things live: a tracker sheet becomes pull requests and issues, and a zip package becomes a hand-off folder. That project's rules about content go into its `design/README.md`.
 
-The steps after the design are skills of their own: `write-a-handoff`, then a build by any coding agent (`build-with-omp` when Claude is to run omp), and `check-and-merge`. `start-in-a-repo` says where everything a team shares is kept.
+The steps after the design are skills of their own: `write-a-handoff`, then a build by any coding agent (`build-with-omp` when you are to run omp), and `check-and-merge`. `start-in-a-repo` says where everything a team shares is kept.
 
 ## Why it is shaped this way
 
@@ -139,7 +139,7 @@ What follows from that:
 - A change stacked on another open pull request compares with that one: `node design/serve.mjs --against origin/<the other branch>`.
 - An agent that reviews opens each page under In review beside its approved copy, follows "How to review", and reports page by page against the ready list.
 
-To look without a checkout, the owner reads the pictures in the pull request. In a Claude thread, render the changed pages from the branch and attach the pictures. When the owner wants to click through, publish the branch's pages as a private artifact named after the pull request, and say which commit it shows. If the project has a hosted preview for each pull request, link it.
+To look without a checkout, the owner reads the pictures in the pull request. In a thread or chat of your own, render the changed pages from the branch and attach the pictures. When the owner wants to click through, publish the branch's pages as a private page named after the pull request, where your tools can make one, and say which commit it shows. If the project has a hosted preview for each pull request, link it.
 
 ## When several designs are open
 

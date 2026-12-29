@@ -50,6 +50,10 @@ For [CodeGraph](https://github.com/colbymchenry/codegraph), from its documentati
 
 For another indexer, find the same three things in its documentation: whether it honours `.gitignore`, where its exclude list is, and where it keeps its data.
 
+## Worktrees that an app makes by itself
+
+Some apps make a worktree for each chat in a folder of their own, outside the repository. Codex does, under its own folder unless the person sets another root, and it starts the worktree with no branch checked out. Such a worktree counts as one beside the checkout: nothing in the repository has to ignore it. Before the first commit, make the branch as the project names branches. Where the project page names a folder for worktrees, a build that the assistant starts for a coding agent still goes there. This comes from Codex's documentation and has not been tried.
+
 ## Cleaning up
 
 After the merge, remove the worktree with `git worktree remove`, without force. If git refuses, there is work in it that nobody has saved, so look and ask. Its index and installed packages go with the folder. `git worktree prune` clears the entries of folders that were deleted by hand.

@@ -1,6 +1,6 @@
 # Commands for omp in Herdr
 
-Replace everything in `<angle brackets>`. Marks are as in [the skill](../SKILL.md): **[tested]** was run on a real Mac, and **[docs]** comes from the tool's own documentation and has not been run this way. The tools change, so read `--help` first and trust it over this page.
+Replace everything in `<angle brackets>`. `<Name>` is your own name, `Claude` or `Codex`, and `<name in small letters>` is the same as `claude` or `codex`. Marks are as in [the skill](../SKILL.md): **[tested]** was run on a real Mac, and **[docs]** comes from the tool's own documentation and has not been run this way. The tools change, so read `--help` first and trust it over this page.
 
 ## Which Herdr
 
@@ -32,7 +32,7 @@ git -C <checkout> worktree add <worktree folder> -b <branch> origin/<default bra
 The worktree and the space were made on a real run. [tested] The notes of that run do not hold its exact lines, so the forms here are from the documentation.
 
 ```bash
-herdr-app do space.new --name "Claude: <number> <name>" --folder <worktree folder> --tab "Claude: <number> plan" --focus false --argv '["<path of omp>"]' --task "<first message>"
+herdr-app do space.new --name "<Name>: <number> <name>" --folder <worktree folder> --tab "<Name>: <number> plan" --focus false --argv '["<path of omp>"]' --task "<first message>"
 ```
 
 `--focus false` keeps the person where they are. The answer holds the ids. Use the terminal's id, such as `t5`, in every later command.
@@ -40,7 +40,7 @@ herdr-app do space.new --name "Claude: <number> <name>" --folder <worktree folde
 A tab in a space that is already open [tested]:
 
 ```bash
-herdr-app do tab.new --name "Claude: <name>" --space <space id> --folder <folder> --focus false --argv '["<path of omp>"]' --task "<first message>"
+herdr-app do tab.new --name "<Name>: <name>" --space <space id> --folder <folder> --focus false --argv '["<path of omp>"]' --task "<first message>"
 ```
 
 For a session that can only read, as in the first test, use this for `--argv` [tested]:
@@ -52,19 +52,19 @@ For a session that can only read, as in the first test, use this for `--argv` [t
 Rename one of your own. Renaming a running session did not disturb it [tested], and the forms are from the documentation:
 
 ```bash
-herdr-app do space.rename --id <space id> --name "Claude: <name>"
+herdr-app do space.rename --id <space id> --name "<Name>: <name>"
 ```
 ```bash
-herdr-app do tab.rename --id <tab id> --name "Claude: <name>"
+herdr-app do tab.rename --id <tab id> --name "<Name>: <name>"
 ```
 
 A second mark that a program can read, beside the name. The name stays the mark that people see. [docs]
 
 ```bash
-herdr-core label <terminal id> managed-by=claude
+herdr-core label <terminal id> managed-by=<name in small letters>
 ```
 ```bash
-herdr-core ls --label managed-by=claude
+herdr-core ls --label managed-by=<name in small letters>
 ```
 
 ## Follow and answer
@@ -84,17 +84,17 @@ herdr-core ls --label managed-by=claude
 
 ## The first message
 
-The path of the slice, the way to run, and the three words `Claude is driving.` Nothing else, because the hand-off and the page it links hold the rest. Those three words tell omp that the project's rules on mode win over the person's own instructions for agents in this run. When a person starts omp themselves, they are left out, and the person's own setup wins.
+The path of the slice, the way to run, and three words with your own name: `Claude is driving.` or `Codex is driving.` Nothing else, because the hand-off and the page it links hold the rest. Those three words tell omp that the project's rules on mode win over the person's own instructions for agents in this run. When a person starts omp themselves, they are left out, and the person's own setup wins.
 
 | Way to run | First message |
 |---|---|
-| Build at once, unattended. The default | `Build docs/handoffs/<number>-<name>/slice-<n>-<name>.md. Claude is driving.` |
-| Plan first, where the project page, the hand-off or the person says so. Claude approves the plan in the review | `/plan docs/handoffs/<number>-<name>/slice-<n>-<name>.md. Claude is driving.` |
+| Build at once, unattended. The default | `Build docs/handoffs/<number>-<name>/slice-<n>-<name>.md. <Name> is driving.` |
+| Plan first, where the project page, the hand-off or the person says so. You approve the plan in the review | `/plan docs/handoffs/<number>-<name>/slice-<n>-<name>.md. <Name> is driving.` |
 | Interactive, only when the person said so | One of the two above, then the word `interactive` |
 
 To switch during a run, send omp the one word: `interactive`, or `unattended` to go back. [not tried. It rests on the rules in `docs/handoffs/README.md`, which name both words]
 
-The person approves a plan only when they asked to. Otherwise Claude approves it in the review, after comparing it with the hand-off.
+The person approves a plan only when they asked to. Otherwise you approve it in the review, after comparing it with the hand-off.
 
 [tested that `/plan` starts plan mode on a hand-off. Starting with only the path has not been tried]
 
@@ -106,7 +106,7 @@ A hand-off that does not link "Building from a hand-off" in `docs/handoffs/READM
 
 omp opens the review by itself when the plan is ready. `/plan-review` opens it again. It lists the approval choices, and a save choice that does not approve. After a comment, the first and selected choice is to refine. [docs, approving by keypress not tried]
 
-So never press `enter` on a review without reading which choice is selected. In an unattended run Claude approves here, after it has compared the plan with the hand-off.
+So never press `enter` on a review without reading which choice is selected. In an unattended run you approve here, after you have compared the plan with the hand-off.
 
 ## Options when starting omp
 
@@ -117,7 +117,7 @@ So never press `enter` on a review without reading which choice is selected. In 
 | `--config <file>` | Adds a settings file for this run only | [docs] |
 | `--resume <id>` | Opens a saved session | [docs] |
 | `--restore <id>` | Opens it and goes on with a turn that was cut off | [docs] |
-| `--plan-yolo` | Starts in plan mode, approves its own plan, then builds. Do not use it: Claude approves the plan | [docs] |
+| `--plan-yolo` | Starts in plan mode, approves its own plan, then builds. Do not use it: the assistant that drives approves the plan | [docs] |
 
 ## Clean up
 

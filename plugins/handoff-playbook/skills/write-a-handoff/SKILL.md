@@ -98,7 +98,7 @@ Before the first hand-off of a project, check that the section is there and comp
 
 The hand-off says only what differs for it: for example that a plan comes first for this one, or that a slice needs something installed.
 
-Those rules also say whose rules on mode win. When Claude drives the run, the project's do. When a person starts the agent themselves, that person's own setup does. Either way the hand-off is the same, and so are the project's checks and what always waits for a person.
+Those rules also say whose rules on mode win. When an assistant, Claude or Codex, drives the run, the project's do. When a person starts the agent themselves, that person's own setup does. Either way the hand-off is the same, and so are the project's checks and what always waits for a person.
 
 ### Files to touch
 
@@ -146,7 +146,7 @@ Design: `design/prototype/<area>/`, open with `<command>`
 
 Title `Hand-off: <name>`, label `handoff`. The issue is opened before the text exists, so go back to it: fill in the commit when the hand-off is written, say in the first line that it has not merged yet and name its pull request, say which picks wait for whom, and take those lines out as each is done.
 
-Without a host that Claude can reach, see "When the host cannot be reached" in the `start-in-a-repo` skill.
+Without a host that you can reach, see "When the host cannot be reached" in the `start-in-a-repo` skill.
 
 The issue is how a team shares the work. It has no assignee until somebody takes it, and whoever builds assigns it to themselves first. A slice becomes an issue of its own when a second person takes it at the same time.
 

@@ -1,6 +1,6 @@
 # The project page
 
-`docs/playbook.md` is the one page that Claude and every teammate read first. Keep it to one screen. It holds who decides, where things are, and what differs here. It does not repeat the playbook.
+`docs/playbook.md` is the one page that every assistant and every teammate read first. Keep it to one screen. It holds who decides, where things are, and what differs here. It does not repeat the playbook.
 
 Leave out a row or a section that has nothing in it yet. Name a role, a team or a person's public handle on the host. Never put a person's computer, path, sign-in or private address in it.
 
@@ -34,7 +34,7 @@ This project works by the hand-off playbook, https://github.com/mainuli/handoff-
 
 ## How builds run here
 
-- Coding agent: <the one the team uses>, driven by Claude and started with the hand-off's path.
+- Coding agent: <the one the team uses>, driven by each person's assistant and started with the hand-off's path.
 - Runs are unattended. The word "interactive", at any point, makes the agent ask and wait, and "unattended" switches back. What always waits for a person is listed in `docs/handoffs/README.md`.
 - Plan first: <never, always, or for which kind of work>.
 - Builds at once: <one, or how many, each in its own worktree>.
@@ -55,8 +55,8 @@ This project works by the hand-off playbook, https://github.com/mainuli/handoff-
 
 ## Filling it in
 
-- **"Approves a build plan."** The playbook's default: a run is unattended, and Claude approves the plan after checking it against the hand-off. The person who started the run approves it only when they say "interactive" or ask to approve that plan. Leave the row out to keep that. Name a person only if every plan is to wait for them.
-- **"Merges a build"** may be a person, or a standing yes for an agent, written out: for example "Claude, once every check is green and the check against the hand-off has no Blocker or Fix open".
+- **"Approves a build plan."** The playbook's default: a run is unattended, and the assistant that drives approves the plan after checking it against the hand-off. The person who started the run approves it only when they say "interactive" or ask to approve that plan. Leave the row out to keep that. Name a person only if every plan is to wait for them.
+- **"Merges a build"** may be a person, or a standing yes for an agent, written out: for example "the assistant of whoever started the build, once every check is green and the check against the hand-off has no Blocker or Fix open".
 - **A project that keeps no design in the repository** leaves out the first row of "Who decides", and says under "Where things are" where design comes from, such as "Described in words by <who>, quoted in each hand-off".
 - **Second-hand rows.** Where a row rests on one person's account of what another decided, say so in one line under the table until that person has confirmed it.
 

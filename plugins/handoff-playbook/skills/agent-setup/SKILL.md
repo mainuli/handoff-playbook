@@ -5,7 +5,7 @@ description: "Use for advice on which model and effort level to use for design, 
 
 # Models, effort and settings
 
-Advice for the person who sets up the agents. Claude suggests, and the person changes their own settings. Never edit a person's settings, dotfiles or sign-ins, and never open files that hold keys.
+Advice for the person who sets up the agents. You suggest, and the person changes their own settings. Never edit a person's settings, dotfiles or sign-ins, and never open files that hold keys.
 
 A team that wants the same models and effort for everyone writes them into the project page, `docs/playbook.md`, under "Models and effort". That page wins over this one. A person's own settings stay with that person and never go into the repository.
 
@@ -47,7 +47,7 @@ Tell the person only about the ones that are a problem. They change them.
 - **Usage limits.** See how much is used. omp stops at a limit unless the settings give it another model to fall back to.
 - **Approval mode.** An agent that asks before each command stops at the first one. One that never asks is held back only by its instructions, so those have to say what it must never do. The project's hand-offs page says it, for every teammate's agent.
 - **Tools that not everyone has.** A code index, an editor plugin or a helper program may be on one teammate's computer and not on another's. A hand-off and the project's pages must work without them. Committed settings for such a tool are fine when they do nothing for a person who lacks it.
-- **Whoever follows the run.** If Claude's session closes, the agent carries on and its questions wait.
+- **Whoever follows the run.** If the session of the assistant that drives closes, the agent carries on and its questions wait.
 
 ## What has been tried
 

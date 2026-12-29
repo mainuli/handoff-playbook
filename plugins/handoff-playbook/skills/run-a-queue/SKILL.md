@@ -5,7 +5,7 @@ description: "Use when several pieces of work are to be built one after another,
 
 # Run a queue
 
-A person lines up several hand-offs and leaves. Claude builds them one after another, checks each, and has a report ready when they come back. Nothing in it needs the person to be there, and nothing in it depends on what one session remembers.
+A person lines up several hand-offs and leaves. You, the assistant, build them one after another, check each, and have a report ready when they come back. Nothing in it needs the person to be there, and nothing in it depends on what one session remembers.
 
 **How far this has been tried.** Not at all. Every step here is [untested]: it is put together from the other skills and from how unattended runs are meant to work. Tell the person so before the first queue, and propose corrections to this skill afterwards.
 
@@ -23,7 +23,7 @@ The queue lives on the host, where every teammate and every new session can read
 - [ ] `docs/handoffs/131-session-store/README.md`, plan first. "Merge it if every check is green." (<who>, <date>)
 ```
 
-- Claude writes the state after the line as it changes, and ticks the box when the item needs nothing more from the queue:
+- The assistant writes the state after the line as it changes, and ticks the box when the item needs nothing more from the queue:
 
 ```markdown
 - [x] `docs/handoffs/123-order-limits/slice-1-server.md`: merged, pull request 140
@@ -43,7 +43,7 @@ A slice of a hand-off that is ready to build:
 
 When the person says "queue this", check those three, add the line, and say at once what would stop it. If it is not ready, say what is missing and do not queue it.
 
-**Plans do not stop the queue.** In an unattended run Claude approves a plan itself, after checking it against the hand-off, as the `build-with-omp` skill says. It waits for a person only where they asked to approve that plan, or where the project page names a person for plans.
+**Plans do not stop the queue.** In an unattended run you approve a plan yourself, after checking it against the hand-off, as the `build-with-omp` skill says. You wait for a person only where they asked to approve that plan, or where the project page names a person for plans.
 
 **Approvals given beforehand.** The merge needs words that cover it, and so does a plan where the project page names a person. Before they leave, ask the person which of these they give now, and write their words and the date on the line, or point to the standing yes in the project page, `docs/playbook.md`. Without that, the item stops at that step and the queue moves on. Words of anyone but the named person do not count.
 
@@ -87,6 +87,7 @@ Stop taking new items, and say why at the top of the issue, when:
 - **The issue is the memory.** Any session that reads it can go on from the first line that can start. A session that takes over reads the issue, the open pull requests and the worktrees before it does anything, and never starts a second build of a line that has one.
 - **Waiting is not polling.** While the agent works, wait in the way your environment gives you, such as a wake when the agent stops or a check-in after a time, and space the check-ins further apart each time.
 - **In a Claude project,** each item can run in a thread of its own, and the project's main chat starts the next line when a thread reports. The main chat reads the issue each time, for the same reason.
+- **In Codex,** one chat can work through the list in order, and a scheduled task can bring it back to look while the agent works. This comes from Codex's documentation and has not been tried.
 - **Tell the person little.** One message when the queue starts, one when something waits for them, with everything that waits in it, and one report at the end. Not one for each item.
 
 ## The report

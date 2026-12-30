@@ -71,7 +71,7 @@ Where the project's rules differ from this skill, the project's rules win.
 
 - Fetch, and branch from the latest default branch.
 - Put the worktree where the project page says. If it says nothing, use `.worktrees/<number>-<name>` when git ignores that folder, and a folder beside the checkout when it does not, and propose the rule for the project page. The `start-in-a-repo` skill's page on worktrees has the choice, and what else has to skip the folder.
-- Make the worktree ready as the project says: installed packages, and a code index where the project uses one and the person has it. omp works without an index.
+- Make the worktree ready as the project says: installed packages, and a code index where the project uses one and the person has it. omp works without an index. If the person has an indexer and the worktree gets no index of its own, tell omp to search the files instead, because the indexer may answer from the main checkout.
 - Herdr's own way to make a worktree is a dialog in its window, so make it with git and open the folder as a space.
 - Open it without taking the person's focus, and name it `<Name>: <number> <name>`.
 - Write down the terminal's id from the command's answer.

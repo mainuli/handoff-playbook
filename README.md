@@ -34,7 +34,7 @@ The same from a shell: `claude plugin marketplace add mainuli/handoff-playbook`,
 
 In the Claude app, on the web or the desktop: **Customize > Plugins > Add > Add marketplace**, enter `mainuli/handoff-playbook`, then add the plugin **Hand-off playbook**.
 
-To offer it to everyone who opens a project in Claude Code, commit this to the project's `.claude/settings.json`:
+To make it known to everyone who opens a project in Claude Code, commit this to the project's `.claude/settings.json`. It does not install the plugin: each person still runs `claude plugin install handoff-playbook@handoff-playbook --scope project` once, after trusting the folder. Claude's cloud sessions do not add a marketplace listed there, so for those each person adds the plugin to their own account, as above.
 
 ```json
 {

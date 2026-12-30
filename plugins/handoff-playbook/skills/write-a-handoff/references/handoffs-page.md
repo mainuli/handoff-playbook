@@ -36,7 +36,7 @@ For a coding agent that was given a path in this folder, and for whoever drives 
 
 ## When texts disagree
 
-<An approved plan wins over the hand-off, and the hand-off's text wins over a prototype; or this project's own order.>
+<A plan that the hand-off's owner approved wins over the hand-off. A plan that an assistant approved settles only what the hand-off leaves open, because an assistant does not approve a plan that goes against it. The hand-off's text wins over a prototype. Or this project's own order.>
 
 <With design in the repository:> A prototype is authority on what a screen shows, its order, its rules and its words. It is not authority on how it is built: not its storage, its sample data or its file layout.
 

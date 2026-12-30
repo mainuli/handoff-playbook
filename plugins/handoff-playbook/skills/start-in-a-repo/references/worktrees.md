@@ -31,7 +31,7 @@ A worktree is a checkout like any other, and what a tool keeps for each checkout
 
 - installed packages and build output;
 - local settings and environment files that git ignores. Never copy a file with keys in it without the person's word;
-- a code index. Its data is usually kept in an ignored folder of the checkout, so a new worktree has none. Build it there before the agent starts, if the agent is to use it, or the agent searches without it.
+- a code index. Its data is usually kept in an ignored folder of the checkout, so a new worktree has none. Build it there before the agent starts, or tell the agent not to use the indexer: see "Code indexers" for what goes wrong otherwise.
 
 The project page, or the page for coding agents, lists the commands that make a new worktree ready.
 
@@ -41,14 +41,16 @@ A code index is a help that some teammates have and others do not. Nothing in th
 
 An index of the main checkout has to leave the worktrees out. An index inside a worktree has to cover that worktree and nothing else.
 
-For [CodeGraph](https://github.com/colbymchenry/codegraph), from its documentation and not tried here:
+**A worktree without an index of its own can be worse than no indexer.** When the worktree is inside the repository, an indexer that looks for its data in the folders above finds the main checkout's index, and answers with the code of another branch. The agent then trusts what is not in its worktree. So in a worktree, either build the index first or tell the agent to search the files.
+
+For [CodeGraph](https://github.com/colbymchenry/codegraph), tried with version 1.6.7 on Linux, except where a line says otherwise:
 
 - It skips whatever `.gitignore` excludes, so an ignored worktree folder stays out of the main checkout's index with no further setting.
-- To be sure of it, or for a folder that git does not ignore, list the folder under `exclude` in `codegraph.json`, which takes patterns like those of `.gitignore`. An explicit `exclude` wins over its other settings. Do not turn on its setting that brings ignored embedded repositories back in for the worktree folder.
-- Its data is in `.codegraph/` in each checkout, local to that machine. A new worktree therefore has no index. A person who has CodeGraph runs `codegraph init` or `codegraph index` there once. A person who does not skips that, and the agent searches the files.
-- It allows one writing server for each project folder, so each worktree's agent uses the index of its own worktree.
+- To be sure of it, or for a folder that git does not ignore, list the folder under `exclude` in `codegraph.json`, which takes patterns like those of `.gitignore`. An explicit `exclude` wins over its other settings. Do not turn on its setting that brings ignored embedded repositories back in for the worktree folder. [from its documentation]
+- Its data is in `.codegraph/` in each checkout, local to that machine. A new worktree therefore has no index, and CodeGraph then uses the main checkout's: `codegraph status` warns about it, and `codegraph query` does not. A person who has CodeGraph runs `codegraph init` in the worktree before the agent starts, and the index then covers that worktree alone. On a repository of about 4,000 code files it took a minute and 600 MB. A person who does not have CodeGraph skips this, and the agent searches the files.
+- It allows one writing server for each project folder, so each worktree's agent uses the index of its own worktree. [from its documentation]
 
-For another indexer, find the same three things in its documentation: whether it honours `.gitignore`, where its exclude list is, and where it keeps its data.
+For another indexer, find four things in its documentation, or try them: whether it honours `.gitignore`, where its exclude list is, where it keeps its data, and what it does in a worktree that has no index.
 
 ## Worktrees that an app makes by itself
 
@@ -56,9 +58,9 @@ Some apps make a worktree for each chat in a folder of their own, outside the re
 
 ## Cleaning up
 
-After the merge, remove the worktree with `git worktree remove`, without force. If git refuses, there is work in it that nobody has saved, so look and ask. Its index and installed packages go with the folder. `git worktree prune` clears the entries of folders that were deleted by hand.
+After the merge, first stop what still runs from the worktree and may keep its record there, such as local containers: once the folder is gone, the project's own command to stop them may no longer work. Then remove the worktree with `git worktree remove`, without force. If git refuses, there is work in it that nobody has saved, so look and ask. Git does not refuse for ignored files: it deletes them without asking. That is right for an index and installed packages, but look for a local settings file that somebody needs. `git worktree prune` clears the entries of folders that were deleted by hand.
 
 ## What has been tried
 
-- **Tried:** worktrees inside the repository in one ignored folder, made with git, on one project.
-- **Not tried yet:** the check in step 3 with a code indexer, and an index built inside a worktree.
+- **Tried:** worktrees inside the repository in one ignored folder, made with git, on one project. On a copy of a large repository, on Linux: the check in step 3 with git, ripgrep and CodeGraph, an index built inside a worktree, a worktree without one, and removing a worktree that held ignored files.
+- **Not tried yet:** the check in step 3 with an editor's own index, and with another code indexer.

@@ -81,6 +81,7 @@ Where the project's rules differ from this skill, the project's rules win.
 *Tested: starting a real hand-off in plan mode. Not tested: starting a build at once, checking a plan against its hand-off, and approving it.*
 
 - **Start omp with the path, the way to run and that you are driving, and nothing else:** `Build docs/handoffs/<number>-<name>/slice-1-<name>.md. <Name> is driving.`, or `/plan` and the same where a plan comes first. So Claude ends it with `Claude is driving.` and Codex with `Codex is driving.` Those words are what make the project's rules on mode win over the person's own instructions for agents in this run. The hand-off and the page it links hold the rest: what to read, how to decide alone, how to prove the work, and what omp must never do itself.
+- **Where a plan comes first, start omp with no message and then send it the `/plan` line.** Given at the start, `/plan` is read as ordinary text, and the default model writes the plan outside plan mode. Check that the bottom of the screen shows `Plan` before you leave it to work. The commands page has the steps.
 - If you find yourself explaining more in the message, the hand-off is not finished. Add it there, by the project's rules for changing one, and then start.
 - One slice for each run. The rest of this step is for a run that plans first.
 - **Look at the plan's file while omp works,** not only at whether it is busy. If omp has read for half an hour and written little, tell it to stop exploring and write. Its context can fill and be summarised, and then it reads the same files again.

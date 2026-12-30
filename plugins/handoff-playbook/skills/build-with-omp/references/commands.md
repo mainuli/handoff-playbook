@@ -35,6 +35,8 @@ The worktree and the space were made on a real run. [tested] The notes of that r
 herdr-app do space.new --name "<Name>: <number> <name>" --folder <worktree folder> --tab "<Name>: <number> plan" --focus false --argv '["<path of omp>"]' --task "<first message>"
 ```
 
+`--task` is for a build without a plan. Where a plan comes first, leave `--task` out and follow "Starting with a plan" below.
+
 `--focus false` keeps the person where they are. The answer holds the ids. Use the terminal's id, such as `t5`, in every later command.
 
 A tab in a space that is already open [tested]:
@@ -96,7 +98,19 @@ To switch during a run, send omp the one word: `interactive`, or `unattended` to
 
 The person approves a plan only when they asked to. Otherwise you approve it in the review, after comparing it with the hand-off.
 
-[tested that `/plan` starts plan mode on a hand-off. Starting with only the path has not been tried]
+### Starting with a plan
+
+`/plan` works only when it is sent to a session that is already running. Given to omp as it starts, as with `--task`, it is read as ordinary text: plan mode stays off, and the default model writes the plan. [tested with omp 19.9.0]
+
+1. Start omp with no message: the command above without `--task`.
+2. When omp is ready, send the plan line to the running session:
+
+   ```bash
+   herdr-core send <terminal id> "/plan docs/handoffs/<number>-<name>/slice-<n>-<name>.md. <Name> is driving."
+   ```
+3. Read the screen, and go on only when the line at the bottom shows `Plan`. If it does not, stop omp before it writes a plan, and send the line again.
+
+[tested that this starts plan mode on a hand-off. Starting a build with only the path has not been tried]
 
 For a hand-off with one slice, give its `README.md`.
 

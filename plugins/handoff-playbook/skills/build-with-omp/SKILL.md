@@ -28,10 +28,10 @@ The exact commands, with the same marks, are in [references/commands.md](referen
 
 ## The rules
 
-1. **Touch only your own sessions.** People run omp sessions of their own in the same window, and so may another assistant. Never read from, type into, rename or close one you did not start, whatever its name says.
+1. **Touch only your own sessions.** People run omp sessions of their own in the same window, and so may another assistant. Never read from, type into, rename or close one you did not start, whatever its name says. The one exception: when the person who started a session asks you to take it over, do with it what they asked, and no more. When they hand you the whole session, put your mark on it, and it is yours from then on.
 2. **Mark what you start.** Every Herdr space and tab you open has a name starting with your own name: `Claude: 123 order limits` when you are Claude, `Codex: 123 order limits` when you are Codex.
 3. **Two modes, one word each.** A run is **unattended** by default: the person starts the work and leaves, and it runs until it is finished. The word **interactive**, at any point in a run, switches to asking and waiting, also for a plan's approval. The word **unattended** switches back. What cannot be undone waits for a person in both: see "What always waits".
-4. **Where a plan comes first, no code before it is approved.** In an unattended run you approve it, after checking it against the hand-off. A person approves it only when they asked to: by saying "interactive", by asking to approve that plan, or because the project page names a person for plans. Then it takes their own words. omp's own message, a green check or silence is not approval.
+4. **Where a plan comes first, no code before it is approved.** In an unattended run you approve it, after checking it against the hand-off, and not before it has been ready for five minutes, so that a person who is there can approve it first. It has to wait for a person only when they asked for that: by saying "interactive", by asking to approve that plan, or because the project page names a person for plans. Then it takes their own words. omp's own message, a green check or silence is not approval.
 5. **One hand-off, one worktree, one space.** Never build in the person's own checkout. The project page says where worktrees go.
 6. **Never change the person's omp settings, dotfiles or sign-ins.** Suggest changes, and they make them. Options on the command that starts omp are fine, because they end with that run.
 7. **Do not open files that hold keys or sign-ins, and never print a secret** that turns up on omp's screen.
@@ -78,7 +78,7 @@ Where the project's rules differ from this skill, the project's rules win.
 
 ### 3. Start, and plan where a plan comes first [partly]
 
-*Tested: starting a real hand-off in plan mode. Not tested: starting a build at once, checking a plan against its hand-off, and approving it.*
+*Tested: starting a real hand-off in plan mode. Not tested: starting a build at once, checking a plan against its hand-off, the five-minute wait, and approving it.*
 
 - **Start omp with the path, the way to run and that you are driving, and nothing else:** `Build docs/handoffs/<number>-<name>/slice-1-<name>.md. <Name> is driving.`, or `/plan` and the same where a plan comes first. So Claude ends it with `Claude is driving.` and Codex with `Codex is driving.` Those words are what make the project's rules on mode win over the person's own instructions for agents in this run. The hand-off and the page it links hold the rest: what to read, how to decide alone, how to prove the work, and what omp must never do itself.
 - **Where a plan comes first, start omp with no message and then send it the `/plan` line.** Given at the start, `/plan` is read as ordinary text, and the default model writes the plan outside plan mode. Check that the bottom of the screen shows `Plan` before you leave it to work. The commands page has the steps.
@@ -86,7 +86,7 @@ Where the project's rules differ from this skill, the project's rules win.
 - One slice for each run. The rest of this step is for a run that plans first.
 - **Look at the plan's file while omp works,** not only at whether it is busy. If omp has read for half an hour and written little, tell it to stop exploring and write. Its context can fill and be summarised, and then it reads the same files again.
 - When the plan is ready, omp opens a review and waits. Read the whole plan, and compare it with the hand-off: the files against the slice's list, a check for every acceptance point, the picks and the owner's answers, and what must not be copied from the prototype. Send gaps back to omp, and compare the next plan again.
-- **Unattended: approve it yourself** once it covers every acceptance point and nothing in it goes against the hand-off or the design. Where the plan settles something the hand-off leaves open, that is a decision made without the person: put it on the list. Where the plan can only work by going against the hand-off or the design, do not approve that part: have omp plan the rest, or stop the run and say what it waits for.
+- **Unattended: wait five minutes, then approve it yourself.** The five minutes count from the first plan that omp shows. They give a person who is there the chance to approve it themselves, to ask for a change, or to say "interactive". Tell the person once that the plan is ready and when you will approve it, and use the time for the comparison. After that, approve it once it covers every acceptance point and nothing in it goes against the hand-off or the design. Where the plan settles something the hand-off leaves open, that is a decision made without the person: put it on the list. Where the plan can only work by going against the hand-off or the design, do not approve that part: have omp plan the rest, or stop the run and say what it waits for.
 - **Interactive, or the person asked to approve this plan, or the project page names an approver:** bring them a short version: what will be built and in what order, **what differs from the hand-off**, what is risky, and your recommendation. Say plainly when nothing differs. Approve on their words.
 - To approve, read the review's options on the screen and choose the approval that fits. Then read the screen again to see that omp has started building.
 - Put the approved plan where teammates can read it, with who approved it: in the build's pull request, or where the project page says.
@@ -99,7 +99,7 @@ Where the project's rules differ from this skill, the project's rules win.
 - Wait with Herdr's own wait command, in the background, and start it again each time it checks in. Do not use a loop that reads the screen every few seconds.
 - Stopped does not mean done. A finished turn, a question in plain text, an error and a usage limit can all look alike, so read the screen each time omp stops.
 - If omp has not changed state for a long time, look at it once, and say so only when something is wrong.
-- Tell the person at the start, when a plan waits for a person's approval, when something on the list of what always waits has come up, and at the end. Not in between.
+- Tell the person at the start, when a plan is ready, when something on the list of what always waits has come up, and at the end. Not in between.
 - **omp tests its own work first.** Before it opens the pull request, it runs the project's checks, goes through the slice's acceptance points one by one and compares its screens with the prototype. It lists each point and its result in the pull request. If the pull request lacks that list, send it back before any check.
 - Each slice is a pull request of its own where the hand-off has slices, and the last one closes the issue.
 
@@ -167,7 +167,7 @@ As of 29 December 2026, on one Mac with omp 19.8.16, with Claude driving. No ful
 |---|---|---|---|
 | 1. Get ready | [partly] | Finding the tools, reading a hand-off | The questions to the person, taking the issue |
 | 2. Open the worktree | [tested] | A worktree made with git and opened as a space, once | |
-| 3. Start, and plan | [partly] | Starting plan mode on a real hand-off. Telling omp to stop reading and write, after nearly an hour | Starting with only the path. Building at once. Comparing a plan with its hand-off and approving it by keypress |
+| 3. Start, and plan | [partly] | Starting plan mode on a real hand-off. Telling omp to stop reading and write, after nearly an hour | Starting with only the path. Building at once. Comparing a plan with its hand-off, the five-minute wait, and approving it by keypress |
 | 4. Build and watch | [partly] | Telling working, finished and waiting apart, for waits under a minute | A coding task. Being woken after hours. omp's own proof in the pull request |
 | 5. Answer questions | [partly] | A follow-up message. A multiple-choice answer | A real permission prompt. An unattended run. Falling back to another model |
 | 6. A person takes over | [partly] | Naming and renaming a running space and tab | A real takeover |
@@ -175,5 +175,6 @@ As of 29 December 2026, on one Mac with omp 19.8.16, with Claude driving. No ful
 | 8. Clean up | [untested] | | Closing the space, removing the worktree |
 | Before a long run | [untested] | | Resuming after a restart |
 
+- **Rule 1's exception,** taking over a session when the person who started it asks, is written from a person's own rule for their work. No trial of it is recorded here.
 - **Not known:** whether every teammate's Herdr has the same commands. There is also an older terminal program named `herdr`, with other commands.
 - The commands marked [docs] were read in the tools' own documentation, not run.

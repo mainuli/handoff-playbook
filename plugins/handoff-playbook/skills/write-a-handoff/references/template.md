@@ -15,6 +15,8 @@ Issue <number> holds the state, who is building it, and the slices that are done
 
 **What this is.** <Two or three sentences: what changes, and for whom.>
 
+**Risk.** <Risky, because it changes <what>; or not risky, because it only uses <what> as it is.>
+
 ## How to build this
 
 Follow "Building from a hand-off" in [`docs/handoffs/README.md`](../README.md#building-from-a-hand-off). Given this page or this folder, build the first slice below that the issue does not show as done.

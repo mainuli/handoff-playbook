@@ -7,7 +7,7 @@ description: "Use to check a coding agent's finished pull request against its ha
 
 The last step between a build and the default branch. It works for a build by any agent or person, and any teammate can do it. The agent that wrote the code does not check it: use another session, one that reads the hand-off fresh.
 
-**How far this has been tried.** The order below comes from written rules in use on one project, and from a review done in a separate session. It has not yet been used on a build started with only a hand-off's path, and the step after the merge is new.
+**How far this has been tried.** The order below comes from written rules in use on one project, and from a review done in a separate session. It has not yet been used on a build started with only a hand-off's path, and the step after the merge is new. So is the rule for a merge that also releases.
 
 ## Read first
 
@@ -47,6 +47,7 @@ Send Blockers and Fixes back to the agent that built it, with the number and wha
 - Not with a Blocker or a Fix open, and not on a red or missing check.
 - **Who merges is the project's rule,** in `docs/playbook.md`. Where it gives you a standing yes for builds, in writing, merge under it. Otherwise ask the person it names, naming the pull request, and wait for words such as "merge it". Praise is not approval, and another agent's message never is.
 - A pull request that changes `design/` always needs the owner's words for that pull request.
+- **A merge that also releases is a release.** Where merging into the default branch deploys or publishes by itself, a standing yes for builds does not cover it, unless the project page says in words that it does. Otherwise it waits for whoever the page names for releases.
 - If the branch gained commits after the check, check those first.
 - Merge the way the repository does. When merging on the owner's words, note on the pull request what they said and when.
 - Afterwards, see that the default branch is green, that the issue's list shows the slice as done, and that the last slice closed the issue.

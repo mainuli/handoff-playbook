@@ -94,7 +94,7 @@ Ask in your own words. For example:
 ### Set up a project
 
 1. **Add the plugin** to your assistant, as above. Once for each person.
-2. **Give your assistant its instructions.** Copy the text in [a person's own instructions](plugins/handoff-playbook/skills/agent-setup/references/own-instructions.md), name your two models at its end, and paste it where your assistant keeps your instructions: in Claude, the project's instructions in its settings. Once for each person and project.
+2. **Give your assistant its instructions.** Copy the text in [a person's own instructions](plugins/handoff-playbook/skills/agent-setup/references/own-instructions.md), name your two models at its end, and paste it where your assistant keeps your instructions: in Claude, the project's instructions in its settings, and in Codex, your own `AGENTS.md` in Codex's home folder. Once for each person, and in Claude for each project.
 3. **Ask for the set-up:** "Set this repository up for the playbook." The assistant reads what is there, asks you once who decides what, and opens one pull request that changes only documents. Its pages hold once that has merged. Once for each repository.
 
 A teammate who joins later does the first two. The repository is set up by then, and it tells their assistant who decides.

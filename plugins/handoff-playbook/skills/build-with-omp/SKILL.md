@@ -146,9 +146,11 @@ If text you did not send appears in one of your sessions, or its name has lost t
 
 When omp says it is finished, use the `check-and-merge` skill on the pull request, in a session that did not run the build where you can. omp's own word that the tests pass is a claim to check, not the check. Findings go back to omp in the same omp session, and then the check runs again.
 
-### 8. Clean up [untested]
+### 8. Clean up [partly]
 
-After the merge, and only for what you made: close your space, remove the worktree, and delete the local branch if it has merged. Remove the worktree without force. If git refuses, there is work in it that nobody has saved, so look and ask. Leave everything in place while a pull request is still open.
+*Seen once, on Linux: closing the space and removing the worktree of a session that had built nothing. Not tested: after a merge, and deleting the branch.*
+
+After the merge, and only for what you made: close your space, remove the worktree, and delete the local branch if it has merged. Remove the worktree without force. If git refuses, there is work in it that nobody has saved, so look and ask. A code index that omp built in the worktree can make git refuse by itself, and its server can outlive the space: the `start-in-a-repo` skill's page on worktrees says what to do. Leave everything in place while a pull request is still open.
 
 Then report, shortest first: what was built, with the link; the decisions made without them; what is still open. What the build taught goes into the repository, as `write-a-handoff` says under "After it is written", not only into the report.
 
@@ -172,7 +174,7 @@ As of 29 December 2026, on one Mac with omp 19.8.16, with Claude driving. No ful
 | 5. Answer questions | [partly] | A follow-up message. A multiple-choice answer | A real permission prompt. An unattended run. Falling back to another model |
 | 6. A person takes over | [partly] | Naming and renaming a running space and tab | A real takeover |
 | 7. Check and merge | [untested] | | The check and merge of a build made this way |
-| 8. Clean up | [untested] | | Closing the space, removing the worktree |
+| 8. Clean up | [partly] | Closing the space and removing the worktree of a session that had built nothing, once, on Linux with omp 19.9.2 | After a merge. Deleting the branch |
 | Before a long run | [untested] | | Resuming after a restart |
 
 - **Rule 1's exception,** taking over a session when the person who started it asks, is written from a person's own rule for their work. No trial of it is recorded here.

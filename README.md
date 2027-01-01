@@ -17,7 +17,7 @@ It is one plugin with a skill for each stage, so the assistant loads only the st
 | Build | `build-with-omp` | The assistant runs the [omp](https://github.com/can1357/oh-my-pi) coding agent in the [Herdr](https://github.com/herdrdev/herdr-app) app: worktree, plan and its approval, questions, long runs. |
 | Check and merge | `check-and-merge` | Checks a finished build against its hand-off, merges on the project's rules, and writes down what the build taught. |
 | Queue | `run-a-queue` | Builds several hand-offs one after another while the person is away, from an ordered list in an issue, and reports at the end. |
-| Setup | `agent-setup` | Advice on models, effort and omp settings. |
+| Setup | `agent-setup` | Advice on models, effort and omp settings, and a text for a person's own instructions. |
 
 **The assistant drives.** The playbook assumes that the assistant starts the coding agent, follows it, approves its plan, answers its questions and has the result checked. `build-with-omp` does that for omp in Herdr. It marks each session it starts with its own name, `Claude: ` or `Codex: `, and tells omp who drives. A hand-off is plain Markdown in the repository, and the rules for building from one stand in the project's `docs/handoffs/README.md`, so another coding agent can build from the same path. When the assistant drives, the playbook's rules on unattended and interactive work win. When a person starts the agent themselves, their own setup wins, and the project's checks and what always waits for a person still hold.
 
@@ -45,7 +45,7 @@ To make it known to everyone who opens a project in Claude Code, commit this to 
 }
 ```
 
-To update: `/plugin marketplace update handoff-playbook`.
+To update in Claude Code: `/plugin marketplace update handoff-playbook`. To have it update by itself, turn on auto-update for the marketplace under `/plugin`, **Marketplaces**, where it is off at first. In the Claude app, **Check for updates** under **Customize > Plugins** fetches the newest, and **Sync automatically** does so without asking. A cloud session loads the account's copy when it starts.
 
 ## Add it to Codex
 
@@ -91,6 +91,14 @@ Ask in your own words. For example:
 - "Check pull request 130 against its hand-off."
 - "Queue hand-offs 123 and 131 and work through them while I am away."
 
+### Set up a project
+
+1. **Add the plugin** to your assistant, as above. Once for each person.
+2. **Give your assistant its instructions.** Copy the text in [a person's own instructions](plugins/handoff-playbook/skills/agent-setup/references/own-instructions.md), name your two models at its end, and paste it where your assistant keeps your instructions: in Claude, the project's instructions in its settings. Once for each person and project.
+3. **Ask for the set-up:** "Set this repository up for the playbook." The assistant reads what is there, asks you once who decides what, and opens one pull request that changes only documents. Its pages hold once that has merged. Once for each repository.
+
+A teammate who joins later does the first two. The repository is set up by then, and it tells their assistant who decides.
+
 ### In a project
 
 A project that uses the playbook has a few pages of its own, added when the work first needs them. They win over the skills.
@@ -100,22 +108,23 @@ A project that uses the playbook has a few pages of its own, added when the work
 | `docs/playbook.md` | Who approves designs, plans and merges, how builds run here, and what differs from the playbook. The assistant reads it first. |
 | `design/README.md` | The design's rules and settings. The approved design is `design/prototype/` on the default branch. |
 | `docs/handoffs/README.md` | The rules for building from a hand-off, the same for every coding agent, and what builds have taught. |
-| `AGENTS.md` or `CLAUDE.md` | The project's checks and rules for coding agents. |
+| `AGENTS.md` or `CLAUDE.md` | The project's checks and rules for coding agents. Its last section loads `docs/playbook.md` for agents that can. |
 
 Work is taken by assigning its issue. A build runs in a worktree of its own, in the folder the project page names, and runs unattended. The word "interactive", at any point, makes it ask and wait, and "unattended" switches back. What cannot be undone always waits for a person.
 
-What is personal stays with each person and out of the repository: their computer, paths, sign-ins and agent settings. Nothing needs a tool that only some teammates have, such as a code index.
+What is personal stays with each person and out of the repository: their computer, paths, sign-ins, agent settings and their own instructions for their assistant. Nothing needs a tool that only some teammates have, such as a code index.
 
 ## How far it has been tried
 
 Each skill says what has been tried and what has not. In short:
 
-- **Tried on a real project:** design in the repository with its viewer, hand-offs in `docs/handoffs/`, and planning from one with a coding agent.
+- **Tried on a real project:** design in the repository with its viewer, hand-offs in `docs/handoffs/`, planning from one with a coding agent, and the section of `AGENTS.md` that loads the project page, with Claude in a cloud session and with omp.
 - **Tried once, on a small sample repository with nothing set up:** a fresh session with only this plugin added the project's pages and wrote a hand-off, and a second fresh session built from the hand-off's path alone.
 - **Partly tried:** `build-with-omp`. Each of its steps carries a mark, and no full build has run this way yet.
 - **Not tried at all:** `run-a-queue`.
 - **With Codex:** the plugin installs with Codex's command line tool, 0.180.0, from this repository and from a project's own marketplace file. Its seven skills are then listed to the model, and an update reaches the installed copy. No work has been done with Codex yet: not a hand-off, not a build, not a session in omp.
-- **Not tried yet:** several teammates at once, each with a project of their own, teammates on different assistants, a hand-off with no screens, and adding the plugin in the Claude app or the Codex app.
+- **In the Claude app:** the plugin is on one account. Its skills load in that account's cloud sessions, and a change here reached a session that started a minute after it merged. The desktop app on the same person's computer still ran the older copy a quarter of an hour later.
+- **Not tried yet:** several teammates at once, each with a project of their own, teammates on different assistants, a hand-off with no screens, and adding the plugin in the Codex app.
 
 ## Change it
 
@@ -123,6 +132,7 @@ Each skill says what has been tried and what has not. In short:
 - Write the skills for either assistant: "the assistant" or "you", never one assistant's name, except where a step differs between them.
 - Tell a lesson without the project it comes from. No company, client, person, private address or link to a private conversation, in files, pictures or commit messages.
 - When a step of `build-with-omp` has been tried, change its mark in the same pull request that corrects it.
+- The text for a person's own instructions, in `agent-setup`, leaves to the skills what they hold. When a rule moves between the two, change both in one pull request.
 - The viewer is copied into projects, not linked. When it changes here, each project takes the new file in a pull request of its own.
 
 ### The check for private details

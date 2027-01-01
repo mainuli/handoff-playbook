@@ -1,6 +1,6 @@
 ---
 name: "agent-setup"
-description: "Use for advice on which model and effort level to use for design, hand-offs, planning, building and checking, and on settings of the omp coding agent: thinking levels, advisor, fallbacks, unattended runs and long runs."
+description: "Use for advice on which model and effort level to use for design, hand-offs, planning, building and checking, for the text that makes a person's assistant keep to those levels by itself, and on settings of the omp coding agent: thinking levels, advisor, fallbacks, unattended runs and long runs."
 ---
 
 # Models, effort and settings
@@ -37,6 +37,10 @@ This page names no model, because the names change and people have different sub
 
 These levels follow the makers' guidance and one person's practice. They have not been compared on the same work.
 
+## A person's own instructions
+
+The table is advice, and a session cannot look it up before it starts. A person who wants their assistant to keep to these levels by itself gives it the text in [references/own-instructions.md](references/own-instructions.md) as their own instructions. It holds the table as rules, how a session changes its model and level, and the person's two models at its end. Offer it when a person sets up a project, or asks why a session ran on the wrong model. It is theirs to put in place.
+
 ## Settings for omp
 
 See [references/omp-settings.md](references/omp-settings.md): levels for each role, the advisor, fallbacks, and what makes an unattended run work.
@@ -54,5 +58,5 @@ Tell the person only about the ones that are a problem. They change them.
 
 ## What has been tried
 
-- **Tried:** these levels for design, hand-offs and running the work, in one person's practice on one project.
+- **Tried:** these levels for design, hand-offs and running the work, in one person's practice on one project. The text for a person's own instructions, in an earlier wording, in one person's project: its page says how far.
 - **Not tried yet:** a comparison of levels on the same work, the stronger model for a risky build, a helper that compares the plan, and the omp settings in a real build. The settings page says which of its parts were only read in omp's documentation.

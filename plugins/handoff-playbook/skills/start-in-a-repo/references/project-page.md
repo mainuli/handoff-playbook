@@ -1,6 +1,6 @@
 # The project page
 
-`docs/playbook.md` is the one page that every assistant and every teammate read first. Keep it to one screen. It holds who decides, where things are, and what differs here. It does not repeat the playbook.
+`docs/playbook.md` is the one page that every assistant and every teammate read first. A coding agent reads it too, where the page for agents loads it. Keep it to one screen. It holds who decides, where things are, and what differs here. It does not repeat the playbook.
 
 Leave out a row or a section that has nothing in it yet. Name a role, a team or a person's public handle on the host. Never put a person's computer, path, sign-in or private address in it.
 
@@ -59,6 +59,8 @@ This project works by the hand-off playbook, https://github.com/mainuli/handoff-
 - **"Merges a build"** may be a person, or a standing yes for an agent, written out: for example "the assistant of whoever started the build, once every check is green and the check against the hand-off has no Blocker or Fix open".
 - **A project that keeps no design in the repository** leaves out the first row of "Who decides", and says under "Where things are" where design comes from, such as "Described in words by <who>, quoted in each hand-off".
 - **Second-hand rows.** Where a row rests on one person's account of what another decided, say so in one line under the table until that person has confirmed it.
+- **Whose work a line is about.** Assistants and coding agents both read this page. Say which one a line is for wherever that is not plain: "the assistant merges a build" is plain, and "merge when green" is not.
+- **"Models and effort"** names kinds of model, such as "strongest" and "everyday", and not one maker's models, because teammates use different assistants and plans. Each person's own instructions and settings say which model that is for them. The `agent-setup` skill has a table to start from.
 
 ## When it changes
 

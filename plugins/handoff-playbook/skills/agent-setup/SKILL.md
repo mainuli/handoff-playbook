@@ -21,12 +21,15 @@ This page names no model, because the names change and people have different sub
 | Architecture decisions | Strongest | high |
 | Running the work: status, passing on questions, following builds | Everyday | medium |
 | Writing hand-offs | Everyday | high |
+| Comparing a coding agent's plan with its hand-off, and answering its questions on scope, data or security | Everyday. Strongest for a risky build | high |
 | Planning a build | Strongest | xhigh |
 | Building | Everyday | high |
-| Checking a build before it merges | Everyday, in a session that did not build it | high |
+| Checking a build before it merges | Everyday, in a session that did not build it. Strongest for a risky build | high |
 | Searching the code for another agent | Small | medium |
 | Titles | Smallest | low |
 
+- **A risky build** is one that its hand-off marks as risky. The `write-a-handoff` skill says what counts.
+- **The session that runs the work can stay on its own level.** For a plan, or a question on scope, data or security, it asks a helper on the model and level named above, and sends that helper's feedback back to the coding agent.
 - **`max` is rarely worth it.** The model makers describe the gain over the level below as small. In one planning run, three search helpers at `max` made up more than half of the estimated cost.
 - Raise the level for one piece of work that is costly to get wrong, not for everything.
 - When a run is slow, look first at what it waits for and how much it reads. The level is seldom the main cause.
@@ -52,4 +55,4 @@ Tell the person only about the ones that are a problem. They change them.
 ## What has been tried
 
 - **Tried:** these levels for design, hand-offs and running the work, in one person's practice on one project.
-- **Not tried yet:** a comparison of levels on the same work, and the omp settings in a real build. The settings page says which of its parts were only read in omp's documentation.
+- **Not tried yet:** a comparison of levels on the same work, the stronger model for a risky build, a helper that compares the plan, and the omp settings in a real build. The settings page says which of its parts were only read in omp's documentation.

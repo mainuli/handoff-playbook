@@ -63,6 +63,7 @@ A folder `docs/handoffs/<issue number>-<name>/`:
 | Part | What it says |
 |---|---|
 | What this is | Two or three sentences: what changes, and for whom |
+| Risk | One line: whether the build is risky, and why. See "Risky builds" |
 | How to build this | The link to the rules for building, and anything that differs for this hand-off |
 | Slices | In order, one line each, what each depends on, and the link |
 | Written against | The commit of the default branch at which the code was read, and the source: the design's folder and command, or the decision |
@@ -89,6 +90,12 @@ A folder `docs/handoffs/<issue number>-<name>/`:
 | Screens | Each screen of this slice and each state of it, with its prototype page and picture |
 | Acceptance | One numbered point for each rule, with how it is checked |
 | Proof | What the pull request has to show, beyond the project's usual checks |
+
+### Risky builds
+
+A build is risky when it changes sign-in, permissions, what keeps one customer's data from another's, how money is worked out or recorded, or how secrets are kept, or when a migration changes or deletes existing data. A build that only uses these as they are is not risky: a new page behind an existing permission rule, a new table guarded like the tables beside it, an amount shown that is already worked out. If unsure, it is risky.
+
+The brief says which it is, near its top, with the reason. Whoever compares the plan with the hand-off and whoever checks the build then start from the same answer, and the `agent-setup` skill suggests a stronger model for both when the build is risky. Where only some slices are risky, name them. For a hand-off that has no such line, whoever takes the next step decides by the same test.
 
 ### How to build this
 
@@ -173,4 +180,4 @@ Then bring the owner the picks and the slices in short, not the whole text.
 
 - **Tried:** the folder, issue and WebP form, on several large hand-offs. Planning from one of them with a coding agent, which is where the lessons on slices, file lists and reading lists come from.
 - **Tried once, small:** a fresh session with only this plugin wrote a hand-off for a small sample repository, and a second fresh session, given only the hand-off's path, built it. Its tests passed, it searched for nothing in the code, and its questions became rules on the hand-offs page. That hand-off had one slice, a server change and one page, and no host.
-- **Not tried yet:** a full build of a large hand-off written with this skill, a hand-off with no screens, several slices taken by several people, and whether builds then come out right the first time.
+- **Not tried yet:** a full build of a large hand-off written with this skill, the line on risk, a hand-off with no screens, several slices taken by several people, and whether builds then come out right the first time.

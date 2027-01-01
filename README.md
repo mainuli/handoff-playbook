@@ -94,7 +94,7 @@ Ask in your own words. For example:
 ### Set up a project
 
 1. **Add the plugin** to your assistant, as above. Once for each person.
-2. **Give your assistant its instructions.** Copy the text in [a person's own instructions](plugins/handoff-playbook/skills/agent-setup/references/own-instructions.md), name your two models at its end, and paste it where your assistant keeps your instructions: in Claude, the project's instructions in its settings. Once for each person and project.
+2. **Give your assistant its instructions.** Copy the text in [a person's own instructions](plugins/handoff-playbook/skills/agent-setup/references/own-instructions.md), name your two models at its end, and paste it where your assistant keeps your instructions: in Claude, the project's instructions in its settings, and in Codex, your own `AGENTS.md` in Codex's home folder. Once for each person, and in Claude for each project.
 3. **Ask for the set-up:** "Set this repository up for the playbook." The assistant reads what is there, asks you once who decides what, and opens one pull request that changes only documents. Its pages hold once that has merged. Once for each repository.
 
 A teammate who joins later does the first two. The repository is set up by then, and it tells their assistant who decides.
@@ -123,7 +123,7 @@ Each skill says what has been tried and what has not. In short:
 - **Partly tried:** `build-with-omp`. Each of its steps carries a mark, and no full build has run this way yet.
 - **Not tried at all:** `run-a-queue`.
 - **With Codex:** the plugin installs with Codex's command line tool, 0.180.0, from this repository and from a project's own marketplace file. Its seven skills are then listed to the model, and an update reaches the installed copy. No work has been done with Codex yet: not a hand-off, not a build, not a session in omp.
-- **In the Claude app:** the plugin is on one account. Its skills load in that account's cloud sessions, and a change here reached a session that started a minute after it merged. The desktop app on the same person's computer still ran the older copy a quarter of an hour later.
+- **In the Claude app:** the plugin is on one account. Its skills load in that account's cloud sessions, and a change here reached a session that started a minute after it merged. The desktop app on the same person's computer still ran the older copy a quarter of an hour later, and had the new one 35 minutes after the merge.
 - **Not tried yet:** several teammates at once, each with a project of their own, teammates on different assistants, a hand-off with no screens, and adding the plugin in the Codex app.
 
 ## Change it

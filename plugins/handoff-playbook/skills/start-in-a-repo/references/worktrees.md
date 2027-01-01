@@ -49,6 +49,7 @@ For [CodeGraph](https://github.com/colbymchenry/codegraph), tried with version 1
 - To be sure of it, or for a folder that git does not ignore, list the folder under `exclude` in `codegraph.json`, which takes patterns like those of `.gitignore`. An explicit `exclude` wins over its other settings. Do not turn on its setting that brings ignored embedded repositories back in for the worktree folder. [from its documentation]
 - Its data is in `.codegraph/` in each checkout, local to that machine. A new worktree therefore has no index, and CodeGraph then uses the main checkout's: `codegraph status` warns about it, and `codegraph query` does not. A person who has CodeGraph runs `codegraph init` in the worktree before the agent starts, and the index then covers that worktree alone. On a repository of about 4,000 code files it took a minute and 600 MB. A person who does not have CodeGraph skips this, and the agent searches the files.
 - It allows one writing server for each project folder, so each worktree's agent uses the index of its own worktree. [from its documentation]
+- A coding agent that has CodeGraph as a tool may build the index by itself. Seen once with omp 19.9.2: started in a new worktree, it built an index of 360 MB there, and the index's server was still running after the agent's window had closed. See "Cleaning up".
 
 For another indexer, find four things in its documentation, or try them: whether it honours `.gitignore`, where its exclude list is, where it keeps its data, and what it does in a worktree that has no index.
 
@@ -60,7 +61,10 @@ Some apps make a worktree for each chat in a folder of their own, outside the re
 
 After the merge, first stop what still runs from the worktree and may keep its record there, such as local containers: once the folder is gone, the project's own command to stop them may no longer work. Then remove the worktree with `git worktree remove`, without force. If git refuses, there is work in it that nobody has saved, so look and ask. Git does not refuse for ignored files: it deletes them without asking. That is right for an index and installed packages, but look for a local settings file that somebody needs. `git worktree prune` clears the entries of folders that were deleted by hand.
 
+An index in a folder that git does not ignore is different: git takes it for unsaved work and refuses. Seen once, in a project whose `.gitignore` had no line for the index that the agent had built: once the index's server was stopped and its folder deleted, git removed the worktree without force. So keep the index's folder in the committed `.gitignore`, and when git refuses, see first whether such an index is all that is left. Stop only a server that a session of yours started.
+
 ## What has been tried
 
 - **Tried:** worktrees inside the repository in one ignored folder, made with git, on one project. On a copy of a large repository, on Linux: the check in step 3 with git, ripgrep and CodeGraph, an index built inside a worktree, a worktree without one, and removing a worktree that held ignored files.
+- **Seen once on a project, on Linux:** an index that omp built by itself in a new worktree, in a folder that git did not ignore, and the clean-up of that worktree.
 - **Not tried yet:** the check in step 3 with an editor's own index, and with another code indexer.

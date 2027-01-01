@@ -77,17 +77,27 @@ A choice that nobody has made yet stays visible until it is made:
 - in a hand-off: in its table of picks, marked as waiting for the owner, with what was picked meanwhile and what changes otherwise;
 - anywhere else: an issue labelled `question`, assigned to the person who decides, with a recommendation. The answer closes it, and is then written where it applies.
 
+### Rules
+
+Keep a rule where everyone who has to follow it reads it. Write it once, and let other pages name the page that holds it.
+
+- Everyone on the project, with any assistant: the project page, or a page it names.
+- Every agent that works in the code, the coding agent too: `AGENTS.md` or `CLAUDE.md`, which holds nothing meant for one tool or one person.
+- The coding agent while it builds from a hand-off: the hand-offs page.
+- Everyone who works by this playbook, on any project: the playbook, by pull request to its repository, told without the project it comes from.
+- One person's assistant, or one tool on their computer: that person's own instructions and settings. See "What stays with each person".
+
 ## What stays with each person
 
 These differ by person and never go into the repository:
 
 - which computer they build on, and the path of their checkout;
 - sign-ins, keys and tokens;
-- their own settings for agents, and their own preferences for how their assistant talks to them.
+- their own settings for agents, and their own instructions for their assistant: which model does which work, and how it talks to them.
 
 You may keep those in that person's own memory or notes. Everything else you learn about the project belongs in the repository. Before ending a piece of work, ask what you now know that a teammate's assistant would have to ask again, and put that in the repository by pull request. Memory may hold a pointer to it, never the only copy.
 
-If a person's own project holds instructions that the whole team needs, such as which model to use for which work, propose moving them to the project page.
+If a person's own project holds instructions that the whole team needs, such as who merges builds or how builds run, propose moving them to the project page. Which model does which work stays with each person, unless the team wants the same for everyone. The `agent-setup` skill has a text for a person's own instructions.
 
 ## Many people in one repository
 
@@ -101,7 +111,7 @@ If a person's own project holds instructions that the whole team needs, such as 
 
 ## A teammate starts
 
-1. They add this plugin to their assistant once, and open the repository: a Claude project with the repository attached, Claude Code in a checkout, or a Codex project on a checkout.
+1. They add this plugin to their assistant once, and open the repository: a Claude project with the repository attached, Claude Code in a checkout, or a Codex project on a checkout. Their own instructions for the assistant are theirs to set, and the `agent-setup` skill has a text to start from.
 2. Read the project page and the pages it names. Then give them a short picture: who decides, what is open, what waits for whom, what nobody has taken.
 3. Ask only for what is personal and needed for the work at hand, such as which computer they build on and their name on the host. Keep that for them, outside the repository.
 4. Let them pick a piece of work, or propose one: an unassigned hand-off, a design an owner asked for, a build that waits for a check.
@@ -127,4 +137,5 @@ When someone asks where things stand, read the host and answer in this order: wh
 
 - **Tried:** keeping design, hand-offs and their state in one repository with its issues and pull requests, on one project with one owner. A fresh session, with only this plugin and a small sample repository that had nothing set up, added the project pages and wrote a hand-off, and a second fresh session built from that hand-off's path. That sample had no host, no design folder and one person.
 - **With Codex:** the plugin installs with Codex's command line tool, and its seven skills are then listed to the model. No work has been done with it yet.
+- **The section that loads the project page,** on one project: a Claude cloud session had `AGENTS.md` and the project page once it had opened its first file of the repository, and not before. omp had both from the start of a session, with the page's text where the line stood. Not tried: Claude Code started in a checkout on a person's computer, and Codex.
 - **Not tried yet:** several teammates at once, each with a project of their own; teammates on different assistants in one repository; a real host in such a trial; `docs/decisions/` and `docs/handoffs/STATE.md` as named here.

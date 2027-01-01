@@ -64,5 +64,5 @@ Here, by pull request, like every page of the playbook. A person who uses the te
 ## What has been tried
 
 - **Tried:** an earlier wording of the text is the project's instructions in one person's Claude project, put in place from that project's chat.
-- **Seen once:** a Claude cloud session that started a minute after a change to the plugin had merged had the new skills. A session on the same person's computer, in the Claude desktop app, still had the older copy a quarter of an hour later.
+- **Seen once:** a Claude cloud session that started a minute after a change to the plugin had merged had the new skills. A session on the same person's computer, in the Claude desktop app, still had the older copy a quarter of an hour later. The app had the new copy 35 minutes after the merge.
 - **Not tried yet:** how closely sessions keep to the text over many pieces of work, the text with Codex, and a team in which each person uses it with models of their own.

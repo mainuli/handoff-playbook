@@ -123,7 +123,7 @@ Each skill says what has been tried and what has not. In short:
 - **Partly tried:** `build-with-omp`. Each of its steps carries a mark, and no full build has run this way yet.
 - **Not tried at all:** `run-a-queue`.
 - **With Codex:** the plugin installs with Codex's command line tool, 0.180.0, from this repository and from a project's own marketplace file. Its seven skills are then listed to the model, and an update reaches the installed copy. No work has been done with Codex yet: not a hand-off, not a build, not a session in omp.
-- **In the Claude app:** the plugin is on one account. Its skills load in that account's cloud sessions, and a change here reached a session that started a minute after it merged. The desktop app on the same person's computer still ran the older copy a quarter of an hour later.
+- **In the Claude app:** the plugin is on one account. Its skills load in that account's cloud sessions, and a change here reached a session that started a minute after it merged. The desktop app on the same person's computer still ran the older copy a quarter of an hour later, and had the new one 35 minutes after the merge.
 - **Not tried yet:** several teammates at once, each with a project of their own, teammates on different assistants, a hand-off with no screens, and adding the plugin in the Codex app.
 
 ## Change it
